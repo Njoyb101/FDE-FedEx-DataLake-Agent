@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
+
 def get_openrouter_api_key_base_url():
 
     openrouter_api_key = os.getenv("OPENROUTER_API_KEY")
@@ -16,9 +17,9 @@ def get_openrouter_api_key_base_url():
 
     return openrouter_api_key, OPENROUTER_BASE_URL
 
+
 def get_tavily_api_key():
 
     tavily_api_key = os.getenv("TAVILY_API_KEY")
-    
 
     return tavily_api_key

@@ -26,9 +26,13 @@ def fetch_web_content_tavily(query: str) -> str:
         include_favicon=False,
         include_usage=False,
     )
-    return search.invoke({"query": query})
+    return search.invoke({"query": query})["results"][0]["title"]
 
 
 if __name__ == "__main__":
-    # print(fetch_web_content_ddg("What is the capital of India?"))
-    print(fetch_web_content_tavily("What is the capital of India?"))
+    query = "What is the capital of India?"
+    print(fetch_web_content_ddg(query))
+    print("============================================")
+
+    tavily_response = fetch_web_content_tavily(query)
+    print(tavily_response["results"][0]["title"])
