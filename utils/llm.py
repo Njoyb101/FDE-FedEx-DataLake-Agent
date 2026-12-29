@@ -1,8 +1,8 @@
 from langchain_openai import ChatOpenAI
 
-from utils.env_loader import get_api_key_base_url
+from utils.env_loader import get_openrouter_api_key_base_url
 
-openrouter_api_key, OPENROUTER_BASE_URL = get_api_key_base_url()
+openrouter_api_key, OPENROUTER_BASE_URL = get_openrouter_api_key_base_url()
 
 
 class PickLlm:
