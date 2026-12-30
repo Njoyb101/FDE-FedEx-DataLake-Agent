@@ -1,0 +1,17 @@
+{"query": "What is the capital of India?", 
+"follow_up_questions": None, 
+"answer": None, 
+"images": [], 
+"results": [
+        {
+            "url": "https://www.youtube.com/watch?v=FZOOxRDz9O4", 
+            "title": "7 Cities, Countless Empires: The Incredible Story of India's Capital, Delhi", 
+            "content": "# 7 Cities, Countless Empires: The Incredible Story of India's Capital, Delhi\n## Transcript\nStanding beside the banks of the Yamuna River, Delhi is far more than a city of brick and [music] stone. It is a living chronicle of thousands of years, shaped by countless stories, rising empires, and changing ages. [music] Today, let us travel through the remarkable history of India's capital [music] where every era gave this city a new face and a lasting [music] identity. Delhi story reaches back to Indra Prratha, the legendary capital from the age of the Mahabharata. [...] Then came the historic Delhi Derbar of 1911, announcing the shift of the imperial capital [music] from Kolkata to Delhi. Architects Edwin Lutians and Herbert Baker designed New Delhi with sweeping treelined [music] avenues, Raashtra Party Bavan, Parliament House and the stately limestone arch [music] of India gate honoring fallen soldiers. On August 15th, 1947, [music] India won its independence. [...] Amid the immense sorrow and upheaval of partition, millions [music] rebuilt their lives here and Delhi rose once again as the democratic [music] capital of a free nation. Over the\n\ndecades that followed, modern boulevards, the Asian [music] games, rising skylines, and the 21st century Delhi metro propelled this [music] ancient capital into one of the world's most dynamic metropolites. [music] Today Delhi is a rare living confluence.", 
+            "score": 0.77881753, 
+            "raw_content": None, 
+            "id": "bc80eb-00"
+        }
+    ], 
+    "response_time": 0.92, 
+    "request_id": "65b036b3-aecb-494a-ab8d-aedb027b6f45"
+}

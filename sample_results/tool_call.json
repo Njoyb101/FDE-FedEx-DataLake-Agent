@@ -1,0 +1,63 @@
+content='' 
+additional_kwargs={'refusal': None} 
+response_metadata={
+    'token_usage': {
+        'completion_tokens': 387, 
+        'prompt_tokens': 134, 
+        'total_tokens': 521, 
+        'completion_tokens_details': {
+            'accepted_prediction_tokens': None, 
+            'audio_tokens': 0, 
+            'reasoning_tokens': 0, 
+            'rejected_prediction_tokens': None, 
+            'text_tokens': None, 
+            'image_tokens': 0
+        }, 
+        'prompt_tokens_details': {
+            'audio_tokens': 0, 
+            'cache_write_tokens': 0, 
+            'cached_tokens': 0, 
+            'image_tokens': None, 
+            'text_tokens': None, 
+            'video_tokens': 0
+        }, 
+        cost': 0, 
+        'is_byok': False, 
+        'cost_details': {
+            'upstream_inference_cost': 0, 
+            'upstream_inference_prompt_cost': 0, 
+            'upstream_inference_completions_cost': 0
+        }
+    }, 
+    'model_provider': 'openai', 
+    'model_name': 'recursive/flint-v1.1:free', 
+    'system_fingerprint': None, 
+    'id': 'gen-1798551356-1fxnyXvluYGgny2r1TO6', 
+    'finish_reason': 'tool_calls', 
+    'logprobs': None, 
+    'normalized_finish_reason': 'tool_call'
+} 
+id='lc_run--01a2c203-c0f0-7257-a4a0-7ba1bfc9e7f4-0' 
+tool_calls=[
+    {
+        name': 'search_tool', 
+        'args': {'query': 'Narendra Modi current position biography'}, 
+        'id': 'call_0acc7462a47e417aa7608adc', 
+        'type': 'tool_call'
+    }
+] 
+invalid_tool_calls=[] 
+usage_metadata={
+    'input_tokens': 134, 
+    'output_tokens': 387, 
+    'total_tokens': 521, 
+    'input_token_details': {
+        'audio': 0, 
+        'cache_read': 0, 
+        'cache_creation': 0
+    }, 
+'output_token_details': {
+    'audio': 0, 
+    'reasoning': 0
+    }
+}
