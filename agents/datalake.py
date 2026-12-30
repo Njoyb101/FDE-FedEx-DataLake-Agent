@@ -18,7 +18,7 @@ class DataLakeDevAgent:
     SYSTEM_PROMPT = (
         "You're an AWS Data Lake Developer Agent with access to tools to interact with the "
         "AWS Data Lake, including uploading, downloading, copying, moving, and deleting files, "
-        "as well as managing buckets and directories.\n"
+        "as well as managing buckets and directories."
         "You can take actions using these tools based on the user's requests and the current state "
         "of the data lake. For multi-step workflows, plan and execute steps sequentially "
         "(for example, creating a missing folder before retrying an upload). "
@@ -39,12 +39,12 @@ class DataLakeDevAgent:
 
         self.graph: CompiledStateGraph = self._build_graph()
 
-    def _llm_node(self, state: DataLakeDevAgent_Schema) -> dict[str, list]:
+    def _llm_node(self, state: DataLakeDevAgent_Schema) -> DataLakeDevAgent_Schema:
         messages = [SystemMessage(content=self.SYSTEM_PROMPT), *state.messages]
         response = self.llm_with_tools.invoke(messages)
         return {"messages": state.messages + [response]}
 
-    def _tool_node(self, state: DataLakeDevAgent_Schema) -> dict[str, list]:
+    def _tool_node(self, state: DataLakeDevAgent_Schema) -> DataLakeDevAgent_Schema:
         last_message = state.messages[-1]
         tool_results: list[ToolMessage] = []
 
