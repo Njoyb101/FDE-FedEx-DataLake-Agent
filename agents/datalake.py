@@ -9,6 +9,7 @@ from langgraph.graph.state import CompiledStateGraph
 from schemas.agents import DataLakeDevAgent_Schema
 from tools.datalake import DataLakeToolkit
 from utils.awsdatalake import AWSDataLake
+from utils.graph_utils import Node, Route
 from utils.llm import PickLlm
 
 
@@ -64,25 +65,25 @@ class DataLakeDevAgent:
         return {"messages": state.messages + tool_results}
 
     @staticmethod
-    def _should_continue(state: DataLakeDevAgent_Schema) -> Literal["tool_node", "end"]:
+    def _should_continue(state: DataLakeDevAgent_Schema) -> Literal[Route.TOOL, Route.END]:
         last_message = state.messages[-1]
         if getattr(last_message, "tool_calls", None):
-            return "tool_node"
-        return "end"
+            return Route.TOOL
+        return Route.END
 
     def _build_graph(self) -> None:
         self.workflow = StateGraph(DataLakeDevAgent_Schema)
 
-        self.workflow.add_node("llm_node", self._llm_node)
-        self.workflow.add_node("tool_node", self._tool_node)
+        self.workflow.add_node(Node.LLM, self._llm_node)
+        self.workflow.add_node(Node.TOOL, self._tool_node)
 
-        self.workflow.add_edge(START, "llm_node")
+        self.workflow.add_edge(START, Node.LLM)
         self.workflow.add_conditional_edges(
-            "llm_node",
+            Node.LLM,
             self._should_continue,
-            {"tool_node": "tool_node", "end": END},
+            {Route.TOOL: Node.TOOL, Route.END: END},
         )
-        self.workflow.add_edge("tool_node", "llm_node")
+        self.workflow.add_edge(Node.TOOL, Node.LLM)
 
         self.graph: CompiledStateGraph = self.workflow.compile()
 

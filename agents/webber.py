@@ -1,5 +1,3 @@
-from enum import StrEnum
-
 from IPython.display import Image
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langgraph.graph import END, START, StateGraph
@@ -7,20 +5,14 @@ from langgraph.graph.state import CompiledStateGraph
 
 from schemas.agents import WebberAgentSchema
 from tools.webber import WebberTools
+from utils.graph_utils import Node, Route
 from utils.llm import PickLlm
 
 
 class WebberAgent:
     """Encapsulates the LLM, nodes, and LangGraph workflow for the Webber Agent."""
 
-    class _Route(StrEnum):
-        """Defines conditional routing keys scoped only to WebberAgent."""
 
-        TOOL = "my_tool"
-        END = "end"
-
-    LLM_NODE_NAME = "llm_node"
-    TOOL_NODE_NAME = "tool_node"
     SYSTEM_PROMPT = (
         "Answer the following question based on the conversations. "
         "answer in less than 20 words. Use the tools in all cases"
@@ -64,32 +56,32 @@ class WebberAgent:
         return state
 
     @classmethod
-    def _is_tool_call(cls, state: WebberAgentSchema) -> _Route:
+    def _is_tool_call(state: WebberAgentSchema) -> Route:
         """Function for conditional edge."""
         last_message = state.messages[-1]
         if getattr(last_message, "tool_calls", None):
-            return cls._Route.TOOL
-        return cls._Route.END
+            return Route.TOOL
+        return Route.END
 
     def _build_graph(self) -> CompiledStateGraph:
         """Constructs and compiles the LangGraph workflow."""
         workflow = StateGraph(WebberAgentSchema)
 
         # Add Nodes
-        workflow.add_node(self.LLM_NODE_NAME, self._llm_node)
-        workflow.add_node(self.TOOL_NODE_NAME, self._tool_node)
+        workflow.add_node(Node.LLM, self._llm_node)
+        workflow.add_node(Node.TOOL, self._tool_node)
 
         # Add Edges
-        workflow.add_edge(START, self.LLM_NODE_NAME)
+        workflow.add_edge(START, Node.LLM)
         workflow.add_conditional_edges(
-            self.LLM_NODE_NAME,
+            Node.LLM,
             self._is_tool_call,
             {
-                self._Route.TOOL: self.TOOL_NODE_NAME,
-                self._Route.END: END,
+                Route.TOOL: Node.TOOL,
+                Route.END: END,
             },
         )
-        workflow.add_edge(self.TOOL_NODE_NAME, self.LLM_NODE_NAME)
+        workflow.add_edge(Node.TOOL, Node.LLM)
 
         return workflow.compile()
 
@@ -102,6 +94,8 @@ class WebberAgent:
     def run(self, query: str) -> dict:
         """Invokes the compiled agent with a user query."""
         return self.graph.invoke({"messages": [HumanMessage(query)]})
+
+
 if __name__ == "__main__":
     agent = WebberAgent()
     agent.save_graph_image("./images/webber_agent_graph.png")
