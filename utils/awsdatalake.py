@@ -260,7 +260,7 @@ class AWSDataLake(DataLakeStorage):
     def create_directory(self, bucket: str, path: str) -> None:
 
         # Adding a trailing slash to the path to ensure it is treated as a directory in S3.
-        path = path.rstrip("/") + "/"
+        path = path.rstrip("/") + "/" # if not added this '/' it will be considered as a file
 
         path = self._normalize_key(path)
         try:
