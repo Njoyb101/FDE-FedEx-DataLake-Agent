@@ -87,7 +87,7 @@ class DataLakeDevAgent:
 
         self.graph: CompiledStateGraph = self.workflow.compile()
 
-    def save_graph_image(self, output_path: str = "datalake_agent_graph.png") -> None:
+    def save_graph_image(self, output_path: str = "images/datalake_agent_graph.png") -> None:
         """Render the compiled LangGraph workflow as a Mermaid PNG and save it to disk."""
         png_bytes = self.graph.get_graph().draw_mermaid_png()
         with open(output_path, "wb") as f:
