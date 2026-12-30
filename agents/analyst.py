@@ -6,8 +6,8 @@ from tools.analyst import AnalystToolKit
 class AnalystAgent(BaseToolAgent[InsightsAnalystAgent_Schema, AnalystToolKit]):
     state_schema = InsightsAnalystAgent_Schema
 
-    def __init__(self, toolkit: AnalystToolKit, verbose: bool = True, **kwargs) -> None:
-        super().__init__(toolkit=toolkit, verbose=verbose, **kwargs)
+    def __init__(self, toolkit: AnalystToolKit | None = None, verbose: bool = True, **kwargs) -> None:
+        super().__init__(toolkit=toolkit or AnalystToolKit(), verbose=verbose, **kwargs)
 
     # Overrides _build_prompt to preserve your exact string-based prompt
     def _build_prompt(self, state: InsightsAnalystAgent_Schema) -> str:
