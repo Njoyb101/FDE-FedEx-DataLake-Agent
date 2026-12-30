@@ -26,7 +26,8 @@ def fetch_web_content_tavily(query: str) -> str:
         include_favicon=False,
         include_usage=False,
     )
-    return search.invoke({"query": query})["results"][0]["title"]
+    # return search.invoke({"query": query})["results"][0]["title"]
+    return search.invoke({"query": query})["results"][0]
 
 
 if __name__ == "__main__":

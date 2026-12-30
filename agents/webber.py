@@ -52,7 +52,7 @@ class WebberAgent:
     def _llm_node(self, state: WebberAgentSchema) -> WebberAgentSchema:
         """Invokes the LLM with the system prompt and message history."""
         prompt = [SystemMessage(content=self.SYSTEM_PROMPT), *state.messages]
-        response = self.llm_with_tools.invoke(prompt)
+        response = self.llm_with_tools.invoke(prompt) # response is AI Message
 
         # ai_response = response.content # .content comes from th llm response but for a toolcall content is empty
         state.messages = state.messages + [response]
@@ -124,6 +124,6 @@ if __name__ == "__main__":
     agent = WebberAgent()
     agent.save_graph_image("./images/webber_agent_graph.png")
 
-    query = "Who is Narendra Modi ?"
+    query = "What is the latest News on Oracle ?"
     response = agent.run(query)
     print(response)
