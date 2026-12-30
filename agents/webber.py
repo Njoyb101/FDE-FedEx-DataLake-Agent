@@ -55,7 +55,7 @@ class WebberAgent:
         state.messages = state.messages + tool_results
         return state
 
-    @classmethod
+    @staticmethod
     def _is_tool_call(state: WebberAgentSchema) -> Route:
         """Function for conditional edge."""
         last_message = state.messages[-1]
@@ -94,6 +94,8 @@ class WebberAgent:
     def run(self, query: str) -> dict:
         """Invokes the compiled agent with a user query."""
         return self.graph.invoke({"messages": [HumanMessage(query)]})
+        
+        
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 from pprint import pprint
 from typing import Literal
 
+from IPython.display import Image
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langgraph.graph import END, START, StateGraph
@@ -85,13 +86,14 @@ class DataLakeDevAgent:
         )
         self.workflow.add_edge(Node.TOOL, Node.LLM)
 
-        self.graph: CompiledStateGraph = self.workflow.compile()
+        return self.workflow.compile()
+        
 
     def save_graph_image(self, output_path: str = "images/datalake_agent_graph.png") -> None:
         """Render the compiled LangGraph workflow as a Mermaid PNG and save it to disk."""
-        png_bytes = self.graph.get_graph().draw_mermaid_png()
+        img = Image(self.graph.get_graph().draw_mermaid_png())
         with open(output_path, "wb") as f:
-            f.write(png_bytes)
+            f.write(img.data)
 
     def run(self, query: str, save_output_path: str | None = None) -> None:
         """Execute the agent with a user prompt and optionally save the response to a file."""
@@ -104,18 +106,19 @@ class DataLakeDevAgent:
                 f.write(str(self.last_response))
 
 
-if __name__ == "main":
+if __name__ == "__main__":
     LOCAL_S3_BUCKET = "fde-fedex-agent"
     agent = DataLakeDevAgent(verbose=True)
-    agent.save_graph_image("datalake_agent_graph.png")
+    agent.save_graph_image("images/datalake_agent_graph.png")
+    print("Image Created...")
     # query = f"""
-    #     Bro, I want to upload data to the data lake to the bucket - {LOCAL_S3_BUCKET}.
+    #     I want to upload data to the data lake to the bucket - {LOCAL_S3_BUCKET}.
     #     I want to upload a csv file which is located at 'data/products.csv'
     #     Please create a folder as well called clouddatalake and upload this file
     #     into that folder.
     # """
     # query = f"""
-    #     Bro, I want to download the data from the data lake, specifically from the bucket - {LOCAL_S3_BUCKET}.
+    #     I want to download the data from the data lake, specifically from the bucket - {LOCAL_S3_BUCKET}.
     #     I want to download all the files which are inside clouddatalake folder.
     #     Please save the files inside the local path - "data/downloads"
     # """
@@ -123,8 +126,8 @@ if __name__ == "main":
     #     I want to move all the files from my datalake - {LOCAL_S3_BUCKET} and folder 'clouddatalake' to another location.
     #     Please move them to the same bucket but create a new folder called 'moved_files' and place all the files there.
     # """
-    query = f"""
-    I want to move all the files from my datalake - {LOCAL_S3_BUCKET} and folder 'clouddatalake' to another location.
-    Please move them to the same bucket but create a new folder called 'moved_files_new' and place all the files there.
-    """
-    agent.run(query=query, save_output_path="datalake_agent_response.txt")
+    # query = f"""
+    # I want to move all the files from my datalake - {LOCAL_S3_BUCKET} and folder 'clouddatalake' to another location.
+    # Please move them to the same bucket but create a new folder called 'moved_files_new' and place all the files there.
+    # """
+    # agent.run(query=query, save_output_path="datalake_agent_response.txt")
