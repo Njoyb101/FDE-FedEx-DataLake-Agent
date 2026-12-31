@@ -4,7 +4,6 @@
 
 - [ ] Replace static `AWS_ACCESS_KEY`/`AWS_SECRET_KEY` with IAM roles / STS
 - [ ] Move secrets to AWS Secrets Manager or SSM Parameter Store
-- [ ] Add `.env` to `.gitignore`
 - [ ] Sandbox the analyst agent (container / Firejail, no network egress, read-only FS)
 - [ ] Input validation & allowlisting on S3 bucket names and key prefixes
 - [ ] Add a `--confirm` flag / dry-run mode for destructive S3 ops
@@ -121,7 +120,7 @@ flowchart TB
 | S3 Agent | boto3 + IAM | Read/write S3 with least-privilege, audit every mutation |
 | Analyst Agent | Pandas in sandbox | Data transformation, aggregation, viz — no network, read-only FS |
 | Webber Agent | Tavily | External web search, cached results, token-budget capped |
-| LLM | MiniMax API | All inference; circuit-breaker + backoff on 429/5xx |
+| LLM | LLM API | All inference; circuit-breaker + backoff on 429/5xx |
 | State | Postgres / Redis | Conversation persistence, resumable after restart |
 | Observability | CloudWatch + LangSmith | Logs, traces, metrics, cost tracking |
 | Security | IAM + Secrets Mgr | No static creds, short-lived tokens, encrypted at rest |   
