@@ -126,7 +126,7 @@ class MainAgentOrchestrator:
 
 if __name__ == "__main__":
     orchestrator = MainAgentOrchestrator()
-    # orchestrator.save_graph_image()
+    orchestrator.save_graph_image()
 
     query = input("Enter your query: ")
     response = orchestrator.run(query)

@@ -6,7 +6,7 @@ from agents.router import MainAgentOrchestrator
 def main():
 
     orchestrator = MainAgentOrchestrator()
-    # orchestrator.save_graph_image()
+    orchestrator.save_graph_image()
 
     query = input("Enter your query: ")
     response = orchestrator.run(query)
